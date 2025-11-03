@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MareLab Intranet | Solución Integral para Talleres de Servicio Técnico</title>
+    <meta name="description" content="Automatiza la gestión de tu taller de celulares: órdenes, presupuestos, RR.HH., ventas y stock en una intranet unificada. MareLab: eficiencia, trazabilidad y control total.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            --color-primary: #007BFF;
+            --color-secondary: #00A693;
+            --color-dark: #1F2937;
+            --color-background: #F9FAFB;
+            --color-white: #FFFFFF;
+            --padding-section: 80px 0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--color-dark);
+            background-color: var(--color-background);
+        }
+
+        section { scroll-margin-top: 90px; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        h1 { font-size: 3em; color: var(--color-dark); }
+        h2 { font-size: 2.5em; margin-bottom: 40px; text-align: center; }
+        h3 { font-size: 1.5em; color: var(--color-primary); margin-top: 0; }
+
+        /* BOTONES */
+        .cta-principal, .cta-secundario, .btn-feature {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .cta-principal {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+        }
+        .cta-principal:hover { background-color: #0056b3; transform: translateY(-2px); }
+
+        .cta-secundario {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+        .cta-secundario:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        .btn-feature {
+            background-color: transparent;
+            color: var(--color-secondary);
+            border: 2px solid var(--color-secondary);
+            padding: 8px 20px;
+        }
+        .btn-feature:hover { background-color: var(--color-secondary); color: var(--color-white); }
+
+        /* HEADER / HERO */
+        #hero-section {
+            background: linear-gradient(135deg, var(--color-white) 0%, #E0F2FF 100%);
+            padding: 30px 0 60px;
+            text-align: center;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        .logo { font-size: 1.8em; font-weight: 700; color: var(--color-dark); }
+        .nav-links a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--color-dark);
+            font-weight: 400;
+        }
+        .nav-links .cta-secundario { margin-left: 30px; padding: 8px 20px; }
+
+        .hero-content { max-width: 800px; margin: 0 auto; }
+        .hero-content h1 strong { color: var(--color-primary); }
+        .hero-content .subtitle {
+            font-size: 1.25em;
+            margin: 20px 0 30px;
+            color: #4B5563;
+        }
+        .hero-content .small-text {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #6B7280;
+        }
+
+        .hero-image {
+            width: 90%;
+            max-width: 1000px;
+            margin-top: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid #E5E7EB;
+        }
+
+        /* SECCIONES PRINCIPALES */
+        #caracteristicas { padding: var(--padding-section); background-color: var(--color-white); }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .feature-item {
+            padding: 30px;
+            border-radius: 8px;
+            background-color: var(--color-background);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        .feature-item i { font-size: 2.5em; color: var(--color-primary); margin-bottom: 15px; }
+
+        /* MÓDULOS */
+        #modulos { padding: var(--padding-section); }
+        .module-feature {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 80px;
+            padding: 40px;
+            background-color: var(--color-white);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+        .module-feature:nth-child(even) { flex-direction: row-reverse; }
+        .module-feature img {
+            width: 50%;
+            min-width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .text-content { width: 50%; }
+        .text-content ul { list-style: none; padding-left: 0; margin-top: 20px; }
+        .text-content ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            font-size: 1.05em;
+        }
+        .text-content ul li::before {
+            content: "\f058";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--color-primary);
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* EJEMPLO DE ORDEN */
+        #orden-ejemplo {
+            background-color: var(--color-background);
+            padding: var(--padding-section);
+            text-align: center;
+        }
+        #orden-ejemplo iframe {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        #orden-ejemplo p { margin-top: 20px; font-size: 1.05em; color: #4B5563; }
+
+        /* CTA FINAL */
+        .cta-section {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 60px 0;
+            text-align: center;
+        }
+        .cta-principal.large {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background-color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+        .cta-principal.large:hover { background-color: #00776b; border-color: #00776b; }
+
+        footer {
+            background-color: var(--color-dark);
+            color: #E5E7EB;
+            padding: 40px 0;
+            font-size: 0.9em;
+        }
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        footer a { color: #9CA3AF; text-decoration: none; margin-left: 15px; }
+        .contact-info i { margin-right: 8px; color: var(--color-secondary); }
+
+        @media (max-width: 900px) {
+            .module-feature { flex-direction: column !important; text-align: center; }
+            .module-feature img, .text-content { width: 100%; min-width: unset; }
+            h1 { font-size: 2.5em; }
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.8em; }
+            .nav-links { display: none; }
+            footer .container { flex-direction: column; text-align: center; gap: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header id="hero-section">
+    <div class="container">
+        <nav>
+            <div class="logo">Mare<strong>Lab <i class="fa-solid fa-code"></i></strong></div>
+            <div class="nav-links">
+                <a href="#caracteristicas">Beneficios</a>
+                <a href="#modulos">Funciones</a>
+                <a href="#orden-ejemplo" class="cta-secundario">VER EJEMPLO <i class="fa-solid fa-file-pdf"></i></a>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <h1><strong>Digitaliza al 100%</strong> tu taller con la intranet que <strong>automatiza órdenes, RR.HH. y ventas</strong>.</h1>
+            <p class="subtitle">MareLab optimiza tus procesos, genera trazabilidad y reduce los errores administrativos.</p>
+            <a href="https://wa.me/542317402288" class="cta-principal">🚀 Solicitar demostración</a>
+            <p class="small-text">Implementación inmediata. Sin tarjeta de crédito.</p>
+        </div>
+        <img src="home1.png" alt="Dashboard principal de MareLab Intranet" class="hero-image">
+    </div>
+</header>
+
+<main>
+    <!-- BENEFICIOS -->
+    <section id="caracteristicas">
+        <div class="container">
+            <h2>Beneficios Inmediatos de MareLab</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Ahorro de Tiempo</h3>
+                    <p>Automatizá órdenes, presupuestos y recibos en segundos, reduciendo la carga administrativa en un 80%.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <h3>Seguridad y Confianza</h3>
+                    <p>Presupuestos con token de validación, comprobantes claros y acceso web seguro para tus clientes.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Gestión de Talento</h3>
+                    <p>Centralizá horarios, licencias y deudas de empleados en un solo lugar, sin planillas externas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÓDULOS -->
+    <section id="modulos">
+        <div class="container">
+            <h2>Todos los Módulos Incluidos en tu Intranet</h2>
+
+            <article class="module-feature">
+                <div class="text-content">
+                    <h3><i class="fas fa-home"></i> 1. Dashboard y Presupuestos</h3>
+                    <p>El panel de control con métricas clave y generación de presupuestos profesionales en PDF.</p>
+                    <ul>
+                        <li>Widgets de agenda, cumpleaños y avisos del equipo.</li>
+                        <li>Métricas configurables: ventas, reparaciones y stock bajo.</li>
+                        <li>Presupuestos Pro: PDF con link seguro y validez automática de 15 días.</li>
+                    </ul>
+                </div>
+                <img src="home2.png" alt="Dashboard de MareLab Intranet">
+            </article>
+
+            <article class="module-feature">
+                <img src="ingresar-cel.png" alt="Ingreso de Equipos y Órdenes">
+                <div class="text-content">
+                    <h3><i class="fas fa-mobile-alt"></i> 2. Servicio Técnico de Celulares</h3>
+                    <p>Automatiza el ciclo completo de las Órdenes de Trabajo, desde el ingreso hasta la entrega.</p>
+                    <ul>
+                        <li>Ingreso de equipo con datos del cliente e impresión automática de OT numerada.</li>
+                        <li>Código de seguimiento online para el cliente.</li>
+                        <li>Control de estado, presupuesto, QR técnico y comprobantes de pago.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="module-feature">
+                <div class="text-content">
+                    <h3><i class="fas fa-users-cog"></i> 3. Gestión de Empleados</h3>
+                    <p>RR.HH. automatizado: horarios, licencias, recibos y desempeño en un solo módulo.</p>
+                    <ul>
+                        <li>Gestión de turnos e impresión de horarios por trabajador.</li>
+                        <li>Recibos de sueldo visibles solo por el empleado correspondiente.</li>
+                        <li>Registro de horas extra, deudas y licencias con aprobación.</li>
+                    </ul>
+                </div>
+                <img src="gestion-empleados.png" alt="Gestión de empleados">
+            </article>
+
+            <article class="module-feature">
+                <img src="ticket-señas.png" alt="Registro de ventas y comprobantes">
+                <div class="text-content">
+                    <h3><i class="fas fa-cash-register"></i> 4. Ventas, Catálogo y Adicionales</h3>
+                    <p>Optimiza la gestión de ventas y el control de tus productos.</p>
+                    <ul>
+                        <li>Registro de señas con impresión térmica y control de historial.</li>
+                        <li>Comprobantes legales y garantías personalizadas.</li>
+                        <li>Catálogo online con precios, cuotas y stock visible.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="module-feature">
+                <div class="text-content">
+                    <h3><i class="fas fa-tools"></i> 5. Herramientas Internas</h3>
+                    <p>Recursos útiles para técnicos y administradores.</p>
+                    <ul>
+                        <li>Base de compatibilidades de vidrios templados.</li>
+                        <li>Enlaces personalizados a proveedores y foros.</li>
+                        <li>Biblioteca de archivos compartidos (manuales y documentos).</li>
+                    </ul>
+                    <a href="https://wa.me/542317402288" class="btn-feature">Solicitar una Demostración</a>
+                </div>
+                <img src="vidrios-adaptados.png" alt="Herramientas internas y recursos">
+            </article>
+        </div>
+    </section>
+
+    <!-- EJEMPLO DE ORDEN -->
+    <section id="orden-ejemplo">
+        <div class="container">
+            <h2><i class="fa-solid fa-file-pdf"></i> Ejemplo real de una orden de trabajo</h2>
+            <p>Visualizá cómo MareLab genera automáticamente una Orden de Trabajo con código único, datos del cliente y resumen técnico.</p>
+            <iframe src="orden.pdf" title="Ejemplo de Orden de Trabajo"></iframe>
+            <p>¿Querés ver cómo se genera en vivo? Pedí tu demostración personalizada.</p>
+            <a href="https://wa.me/542317402288" class="cta-principal"><i class="fa-brands fa-whatsapp"></i> Solicitar Demostración</a>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta-final" class="cta-section">
+        <div class="container">
+            <h2>Digitalizá tu Taller con MareLab y llevá tu servicio a otro nivel.</h2>
+            <p>Implementación inmediata, soporte dedicado y resultados desde el primer día.</p>
+            <a href="https://wa.me/542317402288" class="cta-principal large">💬 Quiero MareLab</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2025 MareLab Intranet. Todos los derechos reservados.</p>
+        <div class="contact-info">
+            <p><i class="fas fa-envelope"></i> marennanicolas@yahoo.com</p>
+            <p><i class="fab fa-whatsapp"></i> +54 2317 402288</p>
+            <a href="#">Aviso Legal</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
